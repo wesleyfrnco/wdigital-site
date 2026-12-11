@@ -89,7 +89,7 @@
   .problemas h2 { font-size: 14pt; margin-bottom: 3mm; }
   .problemas table { width: 100%; border-collapse: collapse; font-size: 9pt; }
   .problemas th { text-align: left; font-family: Archivo, sans-serif; font-size: 9pt; color: var(--suave); font-weight: 600; padding: 0 3mm 2mm 0; border-bottom: 1.5px solid var(--navy); }
-  .problemas td { padding: 1.6mm 3mm 1.6mm 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  .problemas td { padding: 1.3mm 3mm 1.3mm 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
   .problemas td:first-child { width: 42%; font-weight: 600; color: var(--tinta); }
   .rodape { position: absolute; left: 18mm; right: 18mm; bottom: 6mm; display: flex; justify-content: space-between; color: #93A5BD; font-size: 8pt;
             border-top: 1px solid var(--linha); padding-top: 3mm; }
@@ -106,8 +106,8 @@
     <p class="sub">O passo a passo para criar o agente de IA de um cliente, ligar o WhatsApp oficial e o Direct do Instagram e deixar a equipe dele atendendo pelo painel e pelo Telegram.</p>
   </header>
   <div class="faixa">
-    <div><b>6 etapas</b>do cadastro ao teste</div>
-    <div><b>35 a 50 min</b>por cliente</div>
+    <div><b>7 etapas</b>do cadastro ao teste</div>
+    <div><b>40 a 60 min</b>por cliente</div>
     <div><b>Custos no cliente</b>IA e WhatsApp no cartão dele</div>
   </div>
 
@@ -132,7 +132,7 @@
           <li>Entre em <code>central-agentes.wdigitalads.com.br/app</code>, clique em <b class="ui">+ Cliente</b> e digite o nome da empresa.</li>
           <li>Na aba <b class="ui">Cliente</b>, preencha os e-mails de <b class="ui">Avisos</b> e de <b class="ui">Pedidos</b> e marque o que a equipe dele pode alterar.</li>
           <li>Na aba <b class="ui">Agente</b>, clique em <b class="ui">Novo agente</b> e escolha o modelo: <b>Atendimento geral</b> (clínicas, escritórios, serviços) ou <b>Loja</b> (vendas com estoque).</li>
-          <li>Dê um nome ao agente, ajuste as instruções e as informações da empresa e defina o <b class="ui">Horário de funcionamento</b>.</li>
+          <li>Dê um nome ao agente, ajuste as instruções e as informações da empresa, defina o <b class="ui">Horário</b> e, se for o caso, a <b class="ui">Qualificação de leads</b>.</li>
         </ol>
       </div>
     </div>
@@ -194,6 +194,19 @@
       </div>
     </div>
 
+    <div class="etapa">
+      <div class="num">5</div>
+      <div>
+        <h2>Meta Ads: origem e conversões <span class="tempo">10 min</span><span class="quem">Você, no portfólio do cliente</span></h2>
+        <p>Mostra de qual anúncio veio cada lead e envia à Meta os leads qualificados e as vendas, para otimizar as campanhas.</p>
+        <ol class="passos">
+          <li>No app do cliente, em <b class="ui">Casos de uso &gt; Adicionar</b>, inclua <b>Criar e gerenciar anúncios com a API de Marketing</b>.</li>
+          <li>No usuário do sistema, atribua o <b>pixel</b> (controle total) e a <b>conta de anúncios</b>. Gere um token com <code>ads_management</code>, <code>ads_read</code> e <code>business_management</code>.</li>
+          <li>Na aba <b class="ui">Cliente &gt; Meta Ads</b>, cole o ID do pixel e o token, salve e use <b class="ui">Enviar evento de teste</b> com o código do Gerenciador de Eventos.</li>
+        </ol>
+      </div>
+    </div>
+
     <div class="rodape"><span><b>W Digital</b> · Central de Agentes</span><span>Guia de implantação · página 2</span></div>
   </div>
 </section>
@@ -201,7 +214,7 @@
 <section class="pagina">
   <div class="corpo" style="padding-top:9mm">
     <div class="etapa" style="border-top:0">
-      <div class="num">5</div>
+      <div class="num">6</div>
       <div>
         <h2>Grupo no Telegram <span class="tempo">5 min</span><span class="quem">Você</span></h2>
         <p>Cada conversa vira um tópico, e a equipe responde pelo celular.</p>
@@ -214,7 +227,7 @@
     </div>
 
     <div class="etapa">
-      <div class="num">6</div>
+      <div class="num">7</div>
       <div>
         <h2>Equipe e teste final <span class="tempo">5 min</span><span class="quem">Você</span></h2>
         <ol class="passos">
@@ -243,6 +256,7 @@
         <li><label><input type="checkbox" data-ck="6"><span>Número conectado na central (app inscrito)</span></label></li>
         <li><label><input type="checkbox" data-ck="7"><span>Instagram como testador e conectado</span></label></li>
         <li><label><input type="checkbox" data-ck="8"><span>Assinatura do webhook do Instagram ativa</span></label></li>
+        <li><label><input type="checkbox" data-ck="99"><span>Pixel e token da Meta com evento de teste</span></label></li>
         <li><label><input type="checkbox" data-ck="9"><span>Grupo do Telegram ligado</span></label></li>
         <li><label><input type="checkbox" data-ck="10"><span>Equipe cadastrada e com acesso</span></label></li>
         <li><label><input type="checkbox" data-ck="11"><span>WhatsApp e Direct de teste respondidos</span></label></li>
@@ -275,8 +289,9 @@
   const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
   const chave = () => "ck-implantacao:" + (nome.value.trim().toLowerCase() || "padrao");
   const progresso = () => { const n = caixas.filter((c) => c.checked).length; prog.textContent = `${n} de ${caixas.length}`; };
-  const carregar = () => { const m = JSON.parse(ls.get(chave()) || "[]"); caixas.forEach((c, i) => (c.checked = m.includes(i))); progresso(); };
-  const salvar = () => { ls.set(chave(), JSON.stringify(caixas.map((c, i) => (c.checked ? i : -1)).filter((i) => i >= 0))); progresso(); };
+  // Guarda o identificador de cada item (data-ck), assim itens novos no guia não bagunçam as marcações antigas.
+  const carregar = () => { const m = JSON.parse(ls.get(chave()) || "[]"); caixas.forEach((c) => (c.checked = m.includes(Number(c.dataset.ck)))); progresso(); };
+  const salvar = () => { ls.set(chave(), JSON.stringify(caixas.filter((c) => c.checked).map((c) => Number(c.dataset.ck)))); progresso(); };
   nome.value = ls.get("ck-implantacao:ultimo") || "";
   carregar();
   caixas.forEach((c) => (c.onchange = salvar));
