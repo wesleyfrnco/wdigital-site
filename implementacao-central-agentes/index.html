@@ -72,8 +72,19 @@
   .check h2 { color: #fff; font-size: 14pt; margin-bottom: 3mm; }
   .check h2 span { color: var(--ciano); }
   .check ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
-  .check li { break-inside: avoid; padding-left: 7mm; position: relative; margin: 1.1mm 0; font-size: 9.5pt; color: #C9D4E3; }
-  .check li::before { content: ""; position: absolute; left: 0; top: 1mm; width: 3.6mm; height: 3.6mm; border: 1.3px solid var(--ciano); border-radius: 3px; }
+  .check li { break-inside: avoid; margin: 1.1mm 0; font-size: 9.5pt; color: #C9D4E3; }
+  .check label { display: flex; gap: 2.4mm; align-items: flex-start; cursor: pointer; }
+  .check input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 3.8mm; height: 3.8mm; margin: .7mm 0 0; border: 1.3px solid var(--ciano); border-radius: 3px; background: transparent; cursor: pointer; display: grid; place-items: center; }
+  .check input[type=checkbox]:checked { background: var(--ciano); }
+  .check input[type=checkbox]:checked::after { content: ""; width: 1.1mm; height: 2mm; border: solid var(--navy); border-width: 0 .5mm .5mm 0; transform: rotate(45deg) translate(-.15mm, -.15mm); }
+  .check input:checked + span { color: #fff; text-decoration: line-through; text-decoration-color: rgba(34,211,238,.6); }
+  .check .topo-check { display: flex; align-items: center; gap: 3mm; margin-bottom: 3mm; flex-wrap: wrap; }
+  .check .topo-check h2 { margin: 0; flex: 1; }
+  .check .topo-check input[type=text] { background: var(--navy2); border: 1px solid #1B3355; color: #fff; border-radius: 6px; padding: 1.2mm 2.5mm; font: 9.5pt Inter, sans-serif; width: 52mm; }
+  .check .topo-check button { background: transparent; border: 1px solid #1B3355; color: #93A5BD; border-radius: 6px; padding: 1.2mm 3mm; font: 9pt Inter, sans-serif; cursor: pointer; }
+  .check .topo-check button:hover { border-color: var(--ciano); color: #fff; }
+  .check .progresso { font-size: 8.5pt; color: var(--ciano); font-weight: 600; }
+  @media print { .check .topo-check button { display: none; } .check .topo-check input[type=text] { border-color: transparent; padding-left: 0; } }
   .problemas { margin-top: 5mm; break-inside: avoid; }
   .problemas h2 { font-size: 14pt; margin-bottom: 3mm; }
   .problemas table { width: 100%; border-collapse: collapse; font-size: 9pt; }
@@ -216,20 +227,25 @@
     </div>
 
     <div class="check">
-      <h2>Checklist de <span>entrega</span></h2>
+      <div class="topo-check">
+        <h2>Checklist de <span>entrega</span></h2>
+        <input type="text" id="ckCliente" placeholder="Nome do cliente" aria-label="Cliente">
+        <span class="progresso" id="ckProg"></span>
+        <button type="button" id="ckLimpar">Limpar</button>
+      </div>
       <ul>
-        <li>Cliente criado e e-mails cadastrados</li>
-        <li>Agente revisado no Simulador</li>
-        <li>Horário de funcionamento definido</li>
-        <li>Chave da IA do cliente com limite mensal</li>
-        <li>Número no WhatsApp oficial com foto e descrição</li>
-        <li>Webhook assinado e app publicado</li>
-        <li>Número conectado na central (app inscrito)</li>
-        <li>Instagram como testador e conectado</li>
-        <li>Assinatura do webhook do Instagram ativa</li>
-        <li>Grupo do Telegram ligado</li>
-        <li>Equipe cadastrada e com acesso</li>
-        <li>WhatsApp e Direct de teste respondidos</li>
+        <li><label><input type="checkbox" data-ck="0"><span>Cliente criado e e-mails cadastrados</span></label></li>
+        <li><label><input type="checkbox" data-ck="1"><span>Agente revisado no Simulador</span></label></li>
+        <li><label><input type="checkbox" data-ck="2"><span>Horário de funcionamento definido</span></label></li>
+        <li><label><input type="checkbox" data-ck="3"><span>Chave da IA do cliente com limite mensal</span></label></li>
+        <li><label><input type="checkbox" data-ck="4"><span>Número no WhatsApp oficial com foto e descrição</span></label></li>
+        <li><label><input type="checkbox" data-ck="5"><span>Webhook assinado e app publicado</span></label></li>
+        <li><label><input type="checkbox" data-ck="6"><span>Número conectado na central (app inscrito)</span></label></li>
+        <li><label><input type="checkbox" data-ck="7"><span>Instagram como testador e conectado</span></label></li>
+        <li><label><input type="checkbox" data-ck="8"><span>Assinatura do webhook do Instagram ativa</span></label></li>
+        <li><label><input type="checkbox" data-ck="9"><span>Grupo do Telegram ligado</span></label></li>
+        <li><label><input type="checkbox" data-ck="10"><span>Equipe cadastrada e com acesso</span></label></li>
+        <li><label><input type="checkbox" data-ck="11"><span>WhatsApp e Direct de teste respondidos</span></label></li>
       </ul>
     </div>
 
@@ -251,5 +267,25 @@
   </div>
 </section>
 
+<script>
+// Checklist: as marcações ficam salvas neste navegador, separadas pelo nome do cliente.
+(function () {
+  const caixas = [...document.querySelectorAll("[data-ck]")], nome = document.getElementById("ckCliente");
+  const prog = document.getElementById("ckProg");
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+  const chave = () => "ck-implantacao:" + (nome.value.trim().toLowerCase() || "padrao");
+  const progresso = () => { const n = caixas.filter((c) => c.checked).length; prog.textContent = `${n} de ${caixas.length}`; };
+  const carregar = () => { const m = JSON.parse(ls.get(chave()) || "[]"); caixas.forEach((c, i) => (c.checked = m.includes(i))); progresso(); };
+  const salvar = () => { ls.set(chave(), JSON.stringify(caixas.map((c, i) => (c.checked ? i : -1)).filter((i) => i >= 0))); progresso(); };
+  nome.value = ls.get("ck-implantacao:ultimo") || "";
+  carregar();
+  caixas.forEach((c) => (c.onchange = salvar));
+  nome.oninput = () => { ls.set("ck-implantacao:ultimo", nome.value); carregar(); };
+  document.getElementById("ckLimpar").onclick = () => {
+    if (!confirm("Limpar as marcações" + (nome.value.trim() ? " de " + nome.value.trim() : "") + "?")) return;
+    ls.del(chave()); carregar();
+  };
+})();
+</script>
 </body>
 </html>
