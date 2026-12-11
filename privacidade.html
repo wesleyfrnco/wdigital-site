@@ -30,56 +30,73 @@
   ul { margin: 0 0 12px 20px; }
   li { margin-bottom: 6px; }
   .brand { color: var(--accent); }
+
+  .topo { display:flex; align-items:center; gap:10px; margin-bottom:28px; }
+  .topo img { height:28px; }
+  .topo span { font-weight:700; } .topo span b { color: var(--accent); font-weight:700; }
+  table { width:100%; border-collapse: collapse; margin: 4px 0 14px; font-size:15px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color: var(--muted); font-weight:600; font-size:13px; }
+  .caixa { background: var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin: 8px 0 16px; }
+  footer { margin-top:48px; color: var(--muted); font-size:13px; }
+  footer a { margin-right:14px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Política de Privacidade <span class="brand">·</span> W Digital</h1>
-  <p class="sub">Aplicativo "W Digital - DM response" · Última atualização: 20 de julho de 2026</p>
+  <div class="topo"><img src="/logo-wdigital.png" alt="W Digital"><span>Central de <b>Agentes</b></span></div>
+  <h1>Política de Privacidade</h1>
+  <p class="sub">Central de Agentes · Última atualização: 11 de dezembro de 2026</p>
 
-  <p>Esta política descreve como a W Digital trata dados no âmbito do aplicativo
-  "W Digital - DM response", uma ferramenta interna de automação de respostas a
-  comentários e mensagens diretas nas contas de Instagram administradas pela
-  própria W Digital.</p>
+  <p>Esta política explica como a W Digital (nome empresarial Wesley Franco Mendonça Damasceno, CNPJ 34.851.653/0001-04) trata dados pessoais na <b>Central de Agentes</b>, plataforma de atendimento com inteligência artificial que responde mensagens no WhatsApp (API oficial do WhatsApp Business) e no Direct do Instagram (API do Instagram) em nome de empresas clientes da W Digital.</p>
 
-  <h2>Quais dados são tratados</h2>
-  <p>O aplicativo recebe, por meio da API oficial da Meta, eventos das contas de
-  Instagram da própria W Digital, contendo:</p>
+  <h2>Quem é responsável pelos dados</h2>
+  <p>Cada empresa que usa a Central (a "empresa cliente") decide para que atende seus contatos e é a <b>controladora</b> dos dados das conversas, nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018). A W Digital atua como <b>operadora</b>: trata os dados somente para prestar o serviço contratado, conforme as instruções da empresa cliente.</p>
+
+  <h2>Quais dados tratamos</h2>
   <ul>
-    <li>Texto e identificador de comentários feitos em publicações das contas;</li>
-    <li>Texto e identificador de mensagens diretas enviadas às contas;</li>
-    <li>Identificador numérico do perfil autor do comentário ou da mensagem.</li>
+    <li><b>Dados das conversas:</b> texto das mensagens trocadas com a empresa cliente, data e hora, e situação de entrega.</li>
+    <li><b>Identificação do contato:</b> número de WhatsApp ou identificador do Instagram (IGSID), nome e nome de usuário do perfil, quando a plataforma os fornece.</li>
+    <li><b>Origem do contato:</b> quando a pessoa chega por um anúncio de clique para mensagem, o identificador do anúncio e o identificador de clique fornecidos pela Meta.</li>
+    <li><b>Dados informados na conversa:</b> informações que a própria pessoa envia para ser atendida, como interesse, cidade, endereço de entrega ou itens de um pedido.</li>
+    <li><b>Contas conectadas:</b> identificador e nome de usuário da conta profissional do Instagram ou do número de WhatsApp da empresa cliente, e os tokens de acesso concedidos por ela, guardados criptografados.</li>
+    <li><b>Usuários do painel:</b> e-mail das pessoas da equipe da empresa cliente que acessam a Central.</li>
   </ul>
 
-  <h2>Para que os dados são usados</h2>
-  <p>Exclusivamente para enviar respostas automáticas: quando um comentário ou
-  mensagem contém determinada palavra-chave, o aplicativo responde com uma
-  mensagem previamente configurada. Não há uso para publicidade, criação de
-  perfis, enriquecimento de dados ou qualquer outra finalidade.</p>
+  <h2>Para que usamos</h2>
+  <ul>
+    <li>Responder automaticamente as mensagens recebidas pela empresa cliente, com um agente de IA configurado por ela.</li>
+    <li>Permitir que a equipe da empresa cliente acompanhe e assuma as conversas pelo painel e por notificações.</li>
+    <li>Registrar pedidos e leads e mostrar métricas de atendimento para a empresa cliente.</li>
+    <li>Quando a empresa cliente ativa, enviar à Meta, pela API de Conversões, eventos de lead qualificado e de compra ligados a conversas que vieram de anúncio, para medir e otimizar as campanhas dela. Esses eventos usam os identificadores fornecidos pela própria Meta e não incluem o texto das conversas.</li>
+  </ul>
+  <p>Não vendemos dados, não usamos as conversas para publicidade da W Digital e não montamos perfis para outras finalidades.</p>
 
-  <h2>Armazenamento e retenção</h2>
-  <p>O conteúdo dos comentários e mensagens é processado em tempo real e não é
-  armazenado. O aplicativo retém apenas identificadores técnicos de eventos por
-  até 24 horas, com a única finalidade de evitar o processamento duplicado do
-  mesmo evento, descartados automaticamente após esse período.</p>
+  <h2>Com quem compartilhamos</h2>
+  <p>Somente com fornecedores necessários para o funcionamento do serviço:</p>
+  <table>
+    <tr><th>Fornecedor</th><th>Finalidade</th></tr>
+    <tr><td>Meta Platforms (WhatsApp e Instagram)</td><td>Receber e enviar as mensagens; eventos da API de Conversões, quando ativados</td></tr>
+    <tr><td>Anthropic</td><td>Processamento das mensagens pelo modelo de IA que gera as respostas</td></tr>
+    <tr><td>Cloudflare</td><td>Hospedagem da aplicação e do banco de dados, e controle de acesso ao painel</td></tr>
+    <tr><td>Telegram</td><td>Notificações para a equipe da empresa cliente, quando ela usa esse recurso</td></tr>
+    <tr><td>Resend</td><td>Envio de e-mails de aviso para a equipe da empresa cliente</td></tr>
+  </table>
+  <p>Esses fornecedores podem processar dados fora do Brasil, com as salvaguardas previstas na LGPD.</p>
 
-  <h2>Compartilhamento</h2>
-  <p>Nenhum dado é vendido, alugado ou compartilhado com terceiros. A
-  infraestrutura de processamento é operada na Cloudflare, atuando somente como
-  provedora técnica.</p>
+  <h2>Por quanto tempo guardamos</h2>
+  <p>As conversas ficam guardadas enquanto a empresa cliente usa a Central, para que ela tenha o histórico de atendimento. Ao fim do contrato, ou a pedido da empresa cliente, os dados são excluídos em até 90 dias. Tokens de acesso são apagados quando a conta é desconectada.</p>
 
-  <h2 id="exclusao">Exclusão de dados</h2>
-  <p>Como o aplicativo não mantém dados pessoais armazenados, não há base de
-  dados da qual solicitar exclusão. Ainda assim, caso você tenha interagido com
-  nossas contas e queira confirmar a ausência de dados ou registrar uma
-  solicitação de exclusão, envie um e-mail para
-  <a href="mailto:contato@wdigitalads.com.br">contato@wdigitalads.com.br</a>
-  informando o seu nome de usuário do Instagram. Responderemos em até 7 dias
-  úteis.</p>
+  <h2>Segurança</h2>
+  <p>O acesso ao painel exige login com código enviado por e-mail e é limitado às pessoas autorizadas por cada empresa cliente. Tokens de acesso são guardados criptografados (AES-GCM). A comunicação com as plataformas usa conexões criptografadas (HTTPS).</p>
+
+  <h2>Seus direitos</h2>
+  <p>Pela LGPD você pode pedir confirmação de tratamento, acesso, correção, exclusão e informações sobre compartilhamento dos seus dados. O pedido pode ser feito à empresa com quem você conversou ou diretamente à W Digital, que encaminhará à empresa responsável. Veja como em <a href="/exclusao-de-dados">Exclusão de dados</a>.</p>
 
   <h2>Contato</h2>
-  <p>Dúvidas sobre esta política podem ser enviadas para
-  <a href="mailto:contato@wdigitalads.com.br">contato@wdigitalads.com.br</a>.</p>
+  <p>Dúvidas sobre esta política: <a href="mailto:contato@wdigitalads.com.br">contato@wdigitalads.com.br</a>.</p>
+
+  <footer><a href="/privacidade">Política de Privacidade</a><a href="/exclusao-de-dados">Exclusão de dados</a><a href="/termos">Termos de uso</a><br>W Digital (nome empresarial Wesley Franco Mendonça Damasceno, CNPJ 34.851.653/0001-04)</footer>
 </main>
 </body>
 </html>
