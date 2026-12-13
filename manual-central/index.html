@@ -19,7 +19,8 @@
   :root { --navy:#050D1A; --navy2:#0B1A30; --linha:#DDE4EE; --ciano:#22D3EE; --ciano-forte:#0891B2; --dourado:#F4A823;
           --tinta:#0D1B2E; --suave:#55657C; --fundo:#F2F5F9; --verde:#0F9D58; --vermelho:#D93025; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  html { scroll-padding-top: 64px; }
+  @media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
   body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.55 Inter, system-ui, sans-serif; }
   h1, h2, h3 { font-family: Archivo, Inter, sans-serif; letter-spacing: -.01em; margin: 0; }
   a { color: var(--ciano-forte); }
@@ -339,7 +340,9 @@ const obs = new IntersectionObserver(es => {
     if (!e.isIntersecting) return;
     links.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + e.target.id));
     const at = links.find(a => a.classList.contains('ativo'));
-    if (at) at.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    // rola só o menu na horizontal (scrollIntoView mexia na rolagem da página no iPhone)
+    const menu = document.getElementById('menu');
+    if (at) menu.scrollTo({ left: at.offsetLeft - (menu.clientWidth - at.offsetWidth) / 2, behavior: 'smooth' });
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 secoes.forEach(s => s && obs.observe(s));
