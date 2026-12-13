@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Manual de Vendas · Central de Agentes · W Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050D1A">
+<link rel="manifest" href="/manual-central/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/manual-central/favicon.png">
+<link rel="apple-touch-icon" href="/manual-central/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Manual Central">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#050D1A; --navy2:#0B1A30; --linha:#DDE4EE; --ciano:#22D3EE; --ciano-forte:#0891B2; --dourado:#F4A823;
+          --tinta:#0D1B2E; --suave:#55657C; --fundo:#F2F5F9; --verde:#0F9D58; --vermelho:#D93025; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.55 Inter, system-ui, sans-serif; }
+  h1, h2, h3 { font-family: Archivo, Inter, sans-serif; letter-spacing: -.01em; margin: 0; }
+  a { color: var(--ciano-forte); }
+
+  /* topo */
+  header.topo { background: var(--navy); color: #E8EEF6; padding: calc(22px + env(safe-area-inset-top)) 20px 26px; position: relative; overflow: hidden; }
+  header.topo::after { content: ""; position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%;
+                       background: radial-gradient(circle, rgba(34,211,238,.25), rgba(34,211,238,0) 65%); }
+  .marca { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+  .marca img { height: 26px; }
+  .marca span { font-family: Archivo, sans-serif; font-weight: 700; font-size: 15px; color: #fff; }
+  .etiqueta { display: inline-block; margin-top: 22px; padding: 3px 10px; border: 1px solid rgba(34,211,238,.5); border-radius: 99px;
+              color: var(--ciano); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; position: relative; z-index: 1; }
+  header.topo h1 { font-size: 30px; line-height: 1.1; color: #fff; margin-top: 10px; position: relative; z-index: 1; }
+  header.topo h1 em { font-style: normal; color: var(--ciano); }
+  header.topo p { color: #9FB0C6; margin: 10px 0 0; position: relative; z-index: 1; max-width: 560px; }
+
+  /* navegação */
+  nav.menu { position: sticky; top: 0; z-index: 10; background: rgba(5,13,26,.96); backdrop-filter: blur(8px);
+             display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; scrollbar-width: none; }
+  nav.menu::-webkit-scrollbar { display: none; }
+  nav.menu a { flex: none; color: #C9D5E4; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 99px; background: #13233B; }
+  nav.menu a.ativo { background: var(--ciano); color: var(--navy); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { padding-top: 28px; }
+  section > h2 { font-size: 23px; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  section > h2 .n { flex: none; width: 32px; height: 32px; border-radius: 9px; background: var(--navy); color: var(--ciano);
+                    display: grid; place-items: center; font-size: 16px; }
+  .cartao { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+  .cartao h3 { font-size: 17px; margin-bottom: 6px; }
+  .cartao p { margin: 6px 0; }
+  .cartao ul, .cartao ol { margin: 6px 0; padding-left: 20px; }
+  .cartao li { margin: 5px 0; }
+  .suave { color: var(--suave); }
+  .pequeno { font-size: 14px; }
+
+  /* frase principal */
+  .frase { background: var(--navy); color: #fff; border-radius: 16px; padding: 20px; font-family: Archivo, sans-serif; font-size: 21px; line-height: 1.3; font-weight: 700; }
+  .frase em { font-style: normal; color: var(--ciano); }
+  .botao { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--ciano); color: var(--navy); font: 600 14px Inter, sans-serif;
+           padding: 9px 14px; border-radius: 10px; cursor: pointer; margin-top: 12px; }
+  .botao.claro { background: #E3F6FA; color: var(--ciano-forte); }
+
+  /* resumo de bolso */
+  .bolso { display: grid; gap: 10px; }
+  .bolso div { background: #fff; border: 1px solid var(--linha); border-left: 4px solid var(--ciano); border-radius: 12px; padding: 12px 14px; }
+  .bolso b { display: block; font-family: Archivo, sans-serif; font-size: 15px; margin-bottom: 2px; }
+
+  /* passos */
+  .passos { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+  .passos li { counter-increment: p; position: relative; padding: 12px 14px 12px 58px; background: #fff; border: 1px solid var(--linha); border-radius: 12px; margin: 10px 0; }
+  .passos li::before { content: counter(p); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%;
+                       background: var(--navy); color: var(--ciano); font: 800 15px Archivo, sans-serif; display: grid; place-items: center; }
+  .passos b { display: block; }
+
+  /* beneficios */
+  .grade { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 620px) { .grade { grid-template-columns: 1fr 1fr; } }
+  .item { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 14px; }
+  .item .ic { font-size: 22px; }
+  .item b { display: block; margin: 4px 0 2px; font-family: Archivo, sans-serif; font-size: 16px; }
+  .item span { color: var(--suave); font-size: 15px; }
+
+  .duas { display: grid; gap: 10px; }
+  @media (min-width: 620px) { .duas { grid-template-columns: 1fr 1fr; } }
+  .sim { border-top: 4px solid var(--verde); }
+  .nao { border-top: 4px solid var(--vermelho); }
+
+  /* a definir */
+  .definir { background: #FFF4DE; color: #7A4F00; border: 1px dashed #E0A93A; border-radius: 6px; padding: 1px 6px; font-weight: 600; white-space: nowrap; }
+  .aviso { background: #FFF4DE; border: 1px solid #F2D49A; border-radius: 12px; padding: 12px 14px; color: #5E3E00; font-size: 15px; }
+  .alerta { background: #FDECEA; border: 1px solid #F5C2BD; border-radius: 12px; padding: 12px 14px; color: #7A1D15; font-size: 15px; }
+  .dica { background: #E3F6FA; border: 1px solid #B6E6F1; border-radius: 12px; padding: 12px 14px; color: #0B4A5A; font-size: 15px; }
+
+  table.precos { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.precos td { padding: 10px 4px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  table.precos td:first-child { color: var(--suave); width: 45%; }
+
+  /* perguntas */
+  .busca { width: 100%; font: 16px Inter, sans-serif; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 12px; background: #fff; }
+  details { background: #fff; border: 1px solid var(--linha); border-radius: 12px; margin: 8px 0; }
+  details summary { list-style: none; cursor: pointer; padding: 14px 44px 14px 16px; font-weight: 600; position: relative; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; position: absolute; right: 16px; top: 10px; font: 600 22px Inter, sans-serif; color: var(--ciano-forte); }
+  details[open] summary::after { content: "−"; }
+  details[open] summary { border-bottom: 1px solid var(--linha); }
+  details .resp { padding: 10px 16px 14px; }
+  details .resp p { margin: 6px 0; }
+  .fale { background: var(--fundo); border-radius: 10px; padding: 10px 12px; margin: 8px 0 2px; font-style: italic; }
+  .fale::before { content: "Fale assim: "; font-style: normal; font-weight: 700; color: var(--ciano-forte); }
+  .grupo { font: 700 13px Inter, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 18px 0 4px; }
+
+  /* glossario */
+  dl { margin: 0; }
+  dl div { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; margin: 8px 0; }
+  dt { font-weight: 700; font-family: Archivo, sans-serif; }
+  dd { margin: 2px 0 0; color: var(--suave); }
+
+  /* quiz */
+  .q { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 16px; margin: 12px 0; }
+  .q h3 { font-size: 16px; font-family: Inter, sans-serif; font-weight: 700; margin-bottom: 10px; }
+  .q button.op { display: block; width: 100%; text-align: left; font: 15px/1.4 Inter, sans-serif; color: var(--tinta); background: var(--fundo);
+                 border: 1px solid var(--linha); border-radius: 10px; padding: 11px 12px; margin: 7px 0; cursor: pointer; }
+  .q button.op.certa { background: #E6F4EA; border-color: #8FD0A5; }
+  .q button.op.errada { background: #FDECEA; border-color: #F0A79F; }
+  .q button.op:disabled { cursor: default; }
+  .q .exp { display: none; font-size: 15px; margin-top: 8px; color: var(--suave); }
+  .q.feita .exp { display: block; }
+  .placar { position: sticky; bottom: 12px; background: var(--navy); color: #fff; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .placar b { color: var(--ciano); font-family: Archivo, sans-serif; font-size: 18px; }
+
+  footer { text-align: center; color: var(--suave); font-size: 13px; padding: 20px 16px 40px; }
+  .copiado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
+  .copiado.on { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca"><img src="/logo-wdigital.png" alt=""><span>W Digital</span></div>
+  <div class="etiqueta">Manual do vendedor</div>
+  <h1>Como vender a <em>Central de Agentes</em></h1>
+  <p>Tudo o que você precisa para explicar a Central, responder às dúvidas do cliente e saber quando chamar o Wesley. Sem termo técnico.</p>
+</header>
+
+<nav class="menu" id="menu">
+  <a href="#bolso">Resumo</a>
+  <a href="#problema">Problema</a>
+  <a href="#funciona">Como funciona</a>
+  <a href="#recebe">O que recebe</a>
+  <a href="#perfil">Para quem</a>
+  <a href="#preco">Preço</a>
+  <a href="#perguntas">Perguntas</a>
+  <a href="#objecoes">Objeções</a>
+  <a href="#demo">Demonstração</a>
+  <a href="#cuidado">Não prometa</a>
+  <a href="#glossario">Glossário</a>
+  <a href="#treino">Treino</a>
+</nav>
+
+<main>
+
+<!-- RESUMO -->
+<section id="bolso">
+  <h2><span class="n">★</span>Resumo de bolso</h2>
+  <div class="frase" id="pitch">Um atendente de IA que responde seu cliente no WhatsApp e no Instagram <em>na hora, 24 horas por dia</em>, descobre quem está pronto para comprar e passa só esses para a sua equipe.</div>
+  <button class="botao" onclick="copiar('pitch')">Copiar a frase</button>
+
+  <div class="bolso" style="margin-top:16px">
+    <div><b>O problema</b>A empresa paga anúncio, o lead chega e espera horas por resposta. Quando a equipe responde, ele já fechou com outro. E boa parte do tempo da equipe vai para curioso.</div>
+    <div><b>O que a Central faz</b>Responde em segundos, a qualquer hora, faz as perguntas certas, separa quem tem interesse real e avisa a equipe para fechar.</div>
+    <div><b>Por que confiar</b>Usa a conexão oficial da Meta (a mesma usada por bancos e grandes lojas). A equipe pode assumir qualquer conversa quando quiser.</div>
+    <div><b>O que o dono ganha</b>Nenhum lead sem resposta, equipe focada em quem compra e métricas para saber qual anúncio traz venda.</div>
+    <div><b>Para quem</b>Empresas que recebem muita mensagem e vendem pelo WhatsApp ou Direct: clínicas, estética, lojas, concessionárias, imobiliárias, escritórios.</div>
+    <div><b>Chame o Wesley quando</b>O cliente pedir algo fora deste manual, quiser integrar com outro sistema ou perguntar algo técnico que você não sabe responder.</div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <h2><span class="n">1</span>O problema que a Central resolve</h2>
+  <div class="cartao">
+    <p>Quase toda empresa que anuncia passa por isso, mesmo sem perceber:</p>
+    <ul>
+      <li><b>O lead das 23h47.</b> Alguém viu o anúncio à noite, mandou mensagem e só recebeu resposta no dia seguinte, às 10h. Nessa hora ele já tinha conversado com o concorrente.</li>
+      <li><b>A equipe atolada com curioso.</b> Metade das conversas é "quanto custa?" e some depois. A atendente gasta o dia respondendo quem nunca ia comprar e demora com quem ia.</li>
+      <li><b>O anúncio que ninguém sabe se vende.</b> O dono vê "50 mensagens" no relatório, mas não sabe quantas viraram venda nem qual campanha trouxe os clientes bons.</li>
+    </ul>
+  </div>
+  <div class="dica"><b>Pergunta que abre a conversa:</b> "Hoje, se alguém te chamar no WhatsApp às 11 da noite, quanto tempo leva para receber resposta?" Quase todo mundo responde "só no outro dia". Daí em diante a conversa anda sozinha.</div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="funciona">
+  <h2><span class="n">2</span>Como funciona, em 5 passos</h2>
+  <ol class="passos">
+    <li><b>O cliente chama</b>Pelo WhatsApp ou pelo Direct do Instagram, vindo de anúncio, do perfil ou de indicação.</li>
+    <li><b>O agente responde na hora</b>Em segundos, com o jeito de falar da empresa. Entende texto e áudio, e conversa como uma pessoa, sem menu de "digite 1".</li>
+    <li><b>Ele qualifica</b>Faz as perguntas que a empresa definiu (o que procura, para quando, região, orçamento) e tira dúvidas com as informações da empresa.</li>
+    <li><b>Avisa a equipe</b>Quando o cliente está pronto ou pede para falar com uma pessoa, a equipe recebe o aviso no celular (Telegram) e no painel, com o resumo da conversa.</li>
+    <li><b>A equipe fecha</b>A pessoa assume a conversa e o agente para de responder naquela conversa. Nada de robô e humano falando ao mesmo tempo.</li>
+  </ol>
+</section>
+
+<!-- O QUE RECEBE -->
+<section id="recebe">
+  <h2><span class="n">3</span>O que o cliente recebe</h2>
+  <div class="grade">
+    <div class="item"><div class="ic">💬</div><b>Atendimento 24 horas</b><span>Responde de madrugada, fim de semana e feriado, com o mesmo cuidado.</span></div>
+    <div class="item"><div class="ic">🎯</div><b>Leads separados</b><span>A equipe recebe quem tem interesse real, com o resumo do que a pessoa quer.</span></div>
+    <div class="item"><div class="ic">📲</div><b>Aviso no celular</b><span>Cada conversa importante chega num grupo do Telegram da equipe, com fotos e áudios.</span></div>
+    <div class="item"><div class="ic">🖥️</div><b>Painel próprio</b><span>Todas as conversas num lugar só, no computador ou no celular. Cada pessoa da equipe com seu login.</span></div>
+    <div class="item"><div class="ic">🎤</div><b>Entende áudio</b><span>O cliente mandou áudio? O agente ouve, entende e responde.</span></div>
+    <div class="item"><div class="ic">📣</div><b>Sabe de qual anúncio veio</b><span>Mostra qual anúncio trouxe cada conversa e avisa a Meta quem virou lead bom, o que ajuda os anúncios a acharem clientes parecidos.</span></div>
+    <div class="item"><div class="ic">📊</div><b>Métricas do mês</b><span>Conversas, leads qualificados, tempo de resposta, pedidos. Dá para baixar em PDF.</span></div>
+    <div class="item"><div class="ic">🧠</div><b>Melhora com o tempo</b><span>De tempos em tempos a IA revisa as conversas e sugere ajustes. Só muda se a empresa aprovar.</span></div>
+    <div class="item"><div class="ic">🛍️</div><b>Pacote para lojas</b><span>Mostra produtos com foto e estoque, monta o pedido e envia o Pix. É o caso da Oxsygen.</span></div>
+    <div class="item"><div class="ic">🔒</div><b>Dados protegidos</b><span>Cada empresa vê só o que é dela, tudo fica registrado e os dados antigos são apagados no prazo combinado.</span></div>
+  </div>
+  <div class="dica" style="margin-top:12px">Fale do <b>benefício</b>, não da tecnologia. Em vez de "usa API oficial com transcrição por IA", diga "o cliente manda áudio e o agente entende e responde na hora".</div>
+</section>
+
+<!-- PERFIL -->
+<section id="perfil">
+  <h2><span class="n">4</span>Para quem é (e para quem não é)</h2>
+  <div class="duas">
+    <div class="cartao sim">
+      <h3>✅ Bom cliente</h3>
+      <ul>
+        <li>Recebe muitas mensagens por dia ou por semana</li>
+        <li>Vende ou agenda pelo WhatsApp ou Direct</li>
+        <li>Investe em anúncios (ou quer investir)</li>
+        <li>Perde lead por demora ou por atender fora do horário</li>
+        <li>Tem equipe pequena para o volume de conversas</li>
+        <li>Nichos fortes: <span class="definir">a definir</span> (ex: clínicas, estética, lojas, concessionárias, imobiliárias)</li>
+      </ul>
+    </div>
+    <div class="cartao nao">
+      <h3>❌ Não é o momento</h3>
+      <ul>
+        <li>Recebe poucas mensagens por semana</li>
+        <li>Vende só presencialmente, sem conversa antes</li>
+        <li>Quer disparar mensagem em massa para lista comprada (a Meta proíbe)</li>
+        <li>Espera que a IA feche toda venda sozinha, sem nenhuma pessoa</li>
+        <li>Não tem ninguém para assumir os leads quentes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO -->
+<section id="preco">
+  <h2><span class="n">5</span>Preço e condições</h2>
+  <div class="aviso">Os campos em amarelo ainda serão definidos pelo Wesley. Até lá, não passe valores para o cliente.</div>
+  <div class="cartao">
+    <table class="precos">
+      <tr><td>Implantação (pagamento único)</td><td><span class="definir">a definir</span></td></tr>
+      <tr><td>Mensalidade</td><td><span class="definir">a definir</span></td></tr>
+      <tr><td>Planos</td><td><span class="definir">a definir</span></td></tr>
+      <tr><td>Prazo para começar a funcionar</td><td><span class="definir">a definir</span></td></tr>
+      <tr><td>Fidelidade e cancelamento</td><td><span class="definir">a definir</span></td></tr>
+      <tr><td>Consumo da IA</td><td>Pago pelo cliente, direto na conta dele na empresa da IA (Anthropic). Costuma ser baixo e cresce com o volume de conversas.</td></tr>
+      <tr><td>Mensagens da Meta</td><td>Responder quem chamou não tem custo. A Meta só cobra quando a empresa inicia uma conversa com um modelo de mensagem (ex: aviso, campanha, recuperação), por mensagem enviada.</td></tr>
+    </table>
+  </div>
+  <div class="cartao">
+    <h3>O que está incluso na implantação</h3>
+    <ul>
+      <li>Conectar o WhatsApp oficial e o Instagram da empresa</li>
+      <li>Criar o agente com o jeito de falar da empresa e as perguntas de qualificação</li>
+      <li>Cadastrar as informações da empresa (serviços, horários, endereço, regras)</li>
+      <li>Criar o grupo de avisos da equipe e os logins do painel</li>
+      <li>Testar com conversas simuladas antes de ligar</li>
+      <li>Outros itens: <span class="definir">a definir</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PERGUNTAS -->
+<section id="perguntas">
+  <h2><span class="n">6</span>Perguntas que o cliente faz</h2>
+  <input class="busca" id="busca" type="search" placeholder="Procurar pergunta (ex: áudio, número, preço)">
+
+  <div id="listaPerguntas">
+  <div class="grupo">Sobre a IA</div>
+  <details><summary>A IA vai falar besteira com meu cliente?</summary><div class="resp">
+    <p>O agente segue as instruções e as informações que a empresa passou. Antes de ligar, testamos com conversas simuladas. Quando ele não sabe uma resposta, não inventa: diz que vai confirmar e passa para a equipe.</p>
+    <p>A empresa também acompanha tudo pelo painel e pode assumir qualquer conversa.</p>
+    <div class="fale">Ele só fala o que a sua empresa ensinou. Se não souber, chama alguém da sua equipe.</div>
+  </div></details>
+  <details><summary>O cliente vai perceber que é um robô?</summary><div class="resp">
+    <p>Ele conversa de forma natural, entende o que a pessoa escreve do jeito dela e responde áudio. Não tem menu de "digite 1, digite 2". Se o cliente perguntar se é uma IA, o agente pode dizer que é a assistente virtual da empresa. A empresa escolhe o nome do agente.</p>
+  </div></details>
+  <details><summary>E se o cliente quiser falar com uma pessoa?</summary><div class="resp">
+    <p>O agente passa a conversa na hora. A equipe recebe o aviso no celular e no painel, já com o resumo do que o cliente quer, e responde de onde estiver. Enquanto a pessoa estiver atendendo, o agente fica quieto naquela conversa.</p>
+  </div></details>
+  <details><summary>O agente entende áudio, foto e vídeo?</summary><div class="resp">
+    <p>Áudio sim: ele ouve, entende e responde. Fotos, vídeos e documentos ficam salvos no painel e chegam no grupo da equipe, para alguém olhar quando precisar.</p>
+  </div></details>
+  <details><summary>Dá para mudar o que o agente fala depois?</summary><div class="resp">
+    <p>Sim. Pelo painel, quem tiver permissão ajusta as instruções e as informações da empresa. Toda mudança fica registrada, com data e quem fez, e dá para voltar para a versão anterior. Também dá para pedir o ajuste para a W Digital.</p>
+  </div></details>
+  <details><summary>Ele aprende sozinho?</summary><div class="resp">
+    <p>De tempos em tempos (a empresa escolhe: semanal, quinzenal ou mensal) a IA revisa as conversas e sugere melhorias. As sugestões só valem depois que alguém aprova. Ele nunca muda o próprio comportamento sem permissão.</p>
+  </div></details>
+  <details><summary>Que IA é essa? É o ChatGPT?</summary><div class="resp">
+    <p>É o Claude, da Anthropic, uma das empresas líderes em IA no mundo, concorrente direta do ChatGPT. É muito usado em atendimento porque segue bem as regras que recebe.</p>
+  </div></details>
+
+  <div class="grupo">Sobre o WhatsApp e o Instagram</div>
+  <details><summary>Preciso trocar de número?</summary><div class="resp">
+    <p>Não. A Central usa o número que a empresa já tem.</p>
+  </div></details>
+  <details><summary>Vou continuar usando o WhatsApp no celular?</summary><div class="resp">
+    <p>Essa é a dúvida mais importante, e a resposta precisa ser honesta: <b>depende de como o número será conectado</b>.</p>
+    <p>Quando o número está no <b>WhatsApp Business</b> e a conexão é feita no modo que a Meta chama de coexistência, a equipe continua usando o app no celular normalmente, e o agente responde junto. Se esse modo não estiver disponível para o número, ele passa a funcionar só pela Central (painel e Telegram), e não mais no app.</p>
+    <div class="alerta" style="margin-top:8px">Nunca prometa que o número continua no celular sem confirmar com o Wesley antes. Leve o caso para ele.</div>
+  </div></details>
+  <details><summary>Meu número pode ser bloqueado?</summary><div class="resp">
+    <p>A Central usa a conexão oficial da Meta, a dona do WhatsApp. Sistemas "piratas", que imitam o WhatsApp Web, são os que mais sofrem bloqueio. Aqui o risco vem só de mau uso, como mandar mensagem em massa para quem não pediu. A Central não faz isso.</p>
+  </div></details>
+  <details><summary>Funciona no Instagram também?</summary><div class="resp">
+    <p>Sim, no Direct. As conversas do Instagram entram no mesmo painel e no mesmo grupo de avisos. Para cada conta nova a liberação passa pela Meta, então confirme com o Wesley o prazo para o Instagram do cliente.</p>
+  </div></details>
+  <details><summary>Dá para mandar mensagem para quem já foi cliente?</summary><div class="resp">
+    <p>Sim, usando os modelos de mensagem aprovados pela Meta (ex: "sua consulta é amanhã", "chegou novidade"). Cada modelo passa por aprovação da Meta e tem um pequeno custo por envio. Não é ferramenta de disparo em massa para lista comprada.</p>
+  </div></details>
+  <details><summary>Já uso outro sistema (CRM, chatbot). Dá para usar junto?</summary><div class="resp">
+    <p>Um número no WhatsApp oficial fica ligado a um sistema por vez. Em muitos casos a Central substitui o chatbot atual. Se o cliente quiser manter o CRM, leve o caso para o Wesley avaliar a integração.</p>
+  </div></details>
+
+  <div class="grupo">Sobre custos</div>
+  <details><summary>Quanto custa?</summary><div class="resp">
+    <p>Implantação de <span class="definir">a definir</span> e mensalidade de <span class="definir">a definir</span>. Além disso, o consumo da IA e as mensagens que a empresa iniciar pela Meta são pagos direto pelo cliente (veja abaixo).</p>
+  </div></details>
+  <details><summary>Que custo é esse da IA?</summary><div class="resp">
+    <p>A empresa cria uma conta na Anthropic (a empresa da IA) e paga o que usar, direto no cartão dela. Assim o cliente vê exatamente quanto gasta e não paga margem em cima. Para a maioria das empresas o valor é baixo e acompanha o volume de conversas. O Wesley passa uma estimativa para o volume do cliente.</p>
+  </div></details>
+  <details><summary>A Meta cobra pelas mensagens?</summary><div class="resp">
+    <p>Responder quem chamou a empresa não tem custo. A Meta cobra só quando a empresa começa a conversa com um modelo de mensagem, por exemplo para lembrar uma consulta ou divulgar uma promoção. O valor é por mensagem enviada e varia conforme o tipo de mensagem.</p>
+  </div></details>
+
+  <div class="grupo">Sobre o dia a dia</div>
+  <details><summary>Preciso de computador para usar?</summary><div class="resp">
+    <p>Não. O painel funciona no celular e dá para instalar como um aplicativo na tela de início. Os avisos chegam pelo Telegram, também no celular.</p>
+  </div></details>
+  <details><summary>Minha equipe toda pode usar?</summary><div class="resp">
+    <p>Sim. Cada pessoa recebe o próprio login, e a empresa escolhe o que cada uma pode fazer: só ver conversas, responder, ver pedidos, mudar o agente, e por aí vai.</p>
+  </div></details>
+  <details><summary>Vou saber se está dando resultado?</summary><div class="resp">
+    <p>Sim. O painel mostra quantas conversas chegaram, quantas viraram lead qualificado, quanto tempo levou a primeira resposta, quantas o agente passou para a equipe e, no caso de lojas, quantos pedidos e quanto faturou. Também mostra de qual anúncio veio cada conversa. Dá para baixar em PDF e mandar para o sócio.</p>
+  </div></details>
+  <details><summary>E fora do horário comercial?</summary><div class="resp">
+    <p>O agente responde normalmente, qualifica e deixa tudo pronto. Se o cliente pedir uma pessoa fora do horário, o agente avisa quando a equipe volta e a conversa fica separada para ser atendida primeiro.</p>
+  </div></details>
+  <details><summary>O agente fecha a venda sozinho?</summary><div class="resp">
+    <p>Em lojas com o pacote de loja, ele mostra produtos, monta o pedido e envia o Pix. Nos outros negócios, o papel dele é responder rápido, qualificar e entregar o cliente pronto para a equipe fechar. É aí que está o ganho: a equipe só fala com quem está perto de comprar.</p>
+  </div></details>
+
+  <div class="grupo">Sobre segurança</div>
+  <details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><div class="resp">
+    <p>Cada empresa só enxerga as próprias conversas. O acesso é por login, as ações ficam registradas num histórico e as conversas antigas são apagadas no prazo escolhido (3, 6 ou 12 meses). A Central segue a LGPD e tem política de privacidade publicada em wdigitalads.com.br/privacidade.</p>
+  </div></details>
+  <details><summary>E se eu cancelar, o que acontece com os dados?</summary><div class="resp">
+    <p>Os dados são apagados depois do fim do contrato, no prazo descrito na política de privacidade. O cliente também pode pedir a exclusão a qualquer momento.</p>
+  </div></details>
+  <details><summary>Em quanto tempo fica pronto?</summary><div class="resp">
+    <p>Em <span class="definir">a definir</span>. O que mais influencia o prazo é a empresa enviar as informações (serviços, preços, regras) e liberar o acesso ao WhatsApp e ao Instagram.</p>
+  </div></details>
+  </div>
+  <p id="nada" class="suave" style="display:none">Nenhuma pergunta encontrada. Se o cliente perguntou algo que não está aqui, anote e mande para o Wesley.</p>
+</section>
+
+<!-- OBJEÇÕES -->
+<section id="objecoes">
+  <h2><span class="n">7</span>Objeções e como responder</h2>
+  <div class="cartao">
+    <h3>"Já tenho uma pessoa que responde."</h3>
+    <p>Ótimo, ela continua. O agente cuida do volume e do horário em que ela não está, e entrega para ela só quem está pronto. Pergunte: "quantas mensagens chegam depois das 18h ou no fim de semana?"</p>
+  </div>
+  <div class="cartao">
+    <h3>"IA é fria, meu cliente gosta de atendimento humano."</h3>
+    <p>O agente fala com o jeito da empresa e passa para uma pessoa sempre que o cliente pedir ou quando a conversa esquentar. Frio é o cliente esperar 10 horas por resposta. Mostre a demonstração: a objeção costuma cair quando a pessoa vê a conversa.</p>
+  </div>
+  <div class="cartao">
+    <h3>"Está caro."</h3>
+    <p>Compare com o custo de um lead perdido. Pergunte quanto vale um cliente para a empresa e quantos leads chegam por mês. Se um lead a mais por mês virar venda, quanto isso paga? Compare também com o salário de alguém para atender 24 horas.</p>
+  </div>
+  <div class="cartao">
+    <h3>"Já uso outro sistema / chatbot."</h3>
+    <p>Pergunte o que ele faz hoje e o que incomoda. Chatbot de menu ("digite 1") perde cliente que escreve do próprio jeito ou manda áudio. Se ele gosta do CRM atual, leve para o Wesley avaliar a integração.</p>
+  </div>
+  <div class="cartao">
+    <h3>"Tenho medo de perder o meu WhatsApp."</h3>
+    <p>O número é o mesmo e a conexão é a oficial da Meta. Explique com honestidade como fica o uso no celular (veja a pergunta "Vou continuar usando o WhatsApp no celular?") e chame o Wesley para confirmar o caso.</p>
+  </div>
+  <div class="cartao">
+    <h3>"Vou pensar."</h3>
+    <p>Pergunte o que falta para decidir: preço, confiança na IA ou o número do WhatsApp. Ofereça a demonstração ou uma conversa rápida com o Wesley. Combine data para o retorno.</p>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <h2><span class="n">8</span>Roteiro de demonstração</h2>
+  <div class="cartao">
+    <ol>
+      <li><b>Pergunte antes de mostrar.</b> "Quantas mensagens chegam por dia? Quem responde? E à noite?" Anote os números, eles servem para o fechamento.</li>
+      <li><b>Mostre um vídeo curto</b> da Central (os vídeos dos anúncios da W Digital). Dá contexto em 30 segundos.</li>
+      <li><b>Peça para o cliente mandar mensagem</b> para o número de demonstração: <span class="definir">a definir</span>. Deixe ele escrever do jeito dele, mandar áudio, perguntar preço.</li>
+      <li><b>Mostre o outro lado:</b> o aviso chegando no grupo da equipe e a conversa no painel.</li>
+      <li><b>Mostre as métricas</b> e explique que dá para saber de qual anúncio veio cada conversa.</li>
+      <li><b>Feche com os números dele:</b> "Você disse que chegam 30 mensagens por dia e metade fica sem resposta à noite. São 15 leads por dia que agora seriam atendidos na hora."</li>
+    </ol>
+  </div>
+  <div class="dica">Na demonstração, deixe o cliente conduzir a conversa com o agente. Ele confia mais no que testou sozinho do que no que você contou.</div>
+</section>
+
+<!-- CUIDADO -->
+<section id="cuidado">
+  <h2><span class="n">9</span>O que nunca prometer</h2>
+  <div class="alerta">
+    <ul style="margin:0;padding-left:20px">
+      <li>Número de vendas ou aumento de faturamento garantido</li>
+      <li>Que o número continua no app do celular, sem confirmar com o Wesley</li>
+      <li>Disparo em massa ou mensagem para lista comprada</li>
+      <li>Integração com outro sistema (CRM, agenda, ERP) sem o Wesley avaliar</li>
+      <li>Que a IA nunca erra. Ela erra pouco e a equipe pode corrigir e assumir a qualquer momento</li>
+      <li>Prazo ou preço diferente dos combinados neste manual</li>
+      <li>Que o agente substitui toda a equipe</li>
+    </ul>
+  </div>
+  <div class="cartao">
+    <h3>Quando passar para o Wesley</h3>
+    <ul>
+      <li>Pergunta técnica que não está neste manual</li>
+      <li>Integração com sistema que o cliente já usa</li>
+      <li>Dúvida sobre como fica o WhatsApp no celular</li>
+      <li>Pedido de desconto ou condição especial</li>
+      <li>Empresa grande, com muitos números ou muitas unidades</li>
+    </ul>
+    <p class="suave pequeno">Ao passar, mande o nome da empresa, o nicho, quantas mensagens recebe e qual foi a dúvida.</p>
+  </div>
+</section>
+
+<!-- GLOSSÁRIO -->
+<section id="glossario">
+  <h2><span class="n">10</span>Glossário rápido</h2>
+  <dl>
+    <div><dt>Lead</dt><dd>Pessoa que demonstrou interesse e chamou a empresa.</dd></div>
+    <div><dt>Lead qualificado</dt><dd>Lead que respondeu às perguntas e tem perfil e interesse real de compra.</dd></div>
+    <div><dt>Agente</dt><dd>O atendente de IA. Cada empresa tem o seu, com nome e jeito de falar próprios (ex: a Bruna, da Oxsygen).</dd></div>
+    <div><dt>API oficial</dt><dd>A conexão oficial da Meta com o WhatsApp. É o jeito permitido e seguro de ligar um sistema ao WhatsApp.</dd></div>
+    <div><dt>Coexistência</dt><dd>Modo em que o número fica ligado à Central e continua funcionando no app WhatsApp Business do celular ao mesmo tempo.</dd></div>
+    <div><dt>Painel</dt><dd>O site onde a equipe vê todas as conversas, métricas e ajustes do agente.</dd></div>
+    <div><dt>Modelo de mensagem (template)</dt><dd>Mensagem pré-aprovada pela Meta, usada quando a empresa quer começar uma conversa ou falar com quem não respondeu nas últimas 24 horas.</dd></div>
+    <div><dt>Janela de 24 horas</dt><dd>Depois que o cliente manda mensagem, a empresa pode responder livremente por 24 horas. Passado isso, só com modelo de mensagem.</dd></div>
+    <div><dt>Pixel / API de Conversões</dt><dd>Formas de avisar a Meta quem virou lead bom ou comprou, para os anúncios encontrarem pessoas parecidas.</dd></div>
+    <div><dt>Telegram</dt><dd>App de mensagens onde a equipe recebe os avisos. Cada conversa vira um tópico separado no grupo.</dd></div>
+  </dl>
+</section>
+
+<!-- TREINO -->
+<section id="treino">
+  <h2><span class="n">11</span>Treino: 10 perguntas</h2>
+  <p class="suave">Responda antes de falar com cliente. Toque na opção para ver se acertou.</p>
+  <div id="quiz"></div>
+  <div class="placar"><span>Acertos</span><b id="placar">0 de 10</b></div>
+  <button class="botao claro" onclick="montarQuiz()">Refazer o treino</button>
+</section>
+
+</main>
+
+<footer>W Digital · Manual interno de vendas da Central de Agentes · Não compartilhe com clientes</footer>
+<div class="copiado" id="copiado">Copiado</div>
+
+<script>
+function copiar(id) {
+  const t = document.getElementById(id).innerText;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => {
+    const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); } catch (e) {} a.remove();
+  }).finally(() => { const c = document.getElementById('copiado'); c.classList.add('on'); setTimeout(() => c.classList.remove('on'), 1400); });
+}
+
+// busca nas perguntas
+const busca = document.getElementById('busca');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+busca.addEventListener('input', () => {
+  const q = norm(busca.value.trim());
+  let vis = 0;
+  document.querySelectorAll('#listaPerguntas details').forEach(d => {
+    const ok = !q || norm(d.innerText).includes(q);
+    d.style.display = ok ? '' : 'none';
+    if (ok) vis++;
+    if (q && ok) d.open = true; else if (!q) d.open = false;
+  });
+  document.querySelectorAll('#listaPerguntas .grupo').forEach(g => g.style.display = q ? 'none' : '');
+  document.getElementById('nada').style.display = vis ? 'none' : '';
+});
+
+// menu ativo
+const links = [...document.querySelectorAll('#menu a')];
+const secoes = links.map(a => document.querySelector(a.getAttribute('href')));
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + e.target.id));
+    const at = links.find(a => a.classList.contains('ativo'));
+    if (at) at.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+secoes.forEach(s => s && obs.observe(s));
+
+// treino
+const PERGUNTAS = [
+  { p: 'Qual é o principal problema que a Central resolve?',
+    o: ['A empresa não tem perfil no Instagram', 'Lead que chega e espera demais por resposta, e equipe gastando tempo com quem não vai comprar', 'Falta de verba para anúncios', 'Site lento'],
+    c: 1, e: 'A Central responde na hora, 24 horas, e separa quem tem interesse real para a equipe.' },
+  { p: 'O cliente pede para falar com uma pessoa. O que acontece?',
+    o: ['O agente insiste em continuar', 'A conversa é encerrada', 'A equipe recebe o aviso e, quando assume, o agente para de responder naquela conversa', 'O cliente precisa ligar para a empresa'],
+    c: 2, e: 'A equipe é avisada no Telegram e no painel, e o agente fica quieto enquanto a pessoa atende.' },
+  { p: 'O cliente pergunta: "vou continuar usando o WhatsApp no celular?". Qual a melhor resposta?',
+    o: ['"Sim, sempre, sem nenhuma mudança."', '"Não, nunca mais."', '"Depende de como o número será conectado. Vou confirmar o seu caso com o Wesley."', '"Isso não importa."'],
+    c: 2, e: 'Depende do modo de conexão (coexistência). Nunca prometa sem confirmar.' },
+  { p: 'Quem paga o consumo da IA?',
+    o: ['A W Digital, sem custo para o cliente', 'O cliente, direto na conta dele na Anthropic', 'A Meta', 'Ninguém, é gratuito'],
+    c: 1, e: 'Cada cliente usa a própria conta da Anthropic e paga o que usar, sem margem em cima.' },
+  { p: 'A Meta cobra quando a empresa responde um cliente que chamou?',
+    o: ['Sim, cada resposta é cobrada', 'Não. A Meta cobra quando a empresa inicia a conversa com modelo de mensagem', 'Só nos fins de semana', 'Só se a resposta tiver foto'],
+    c: 1, e: 'Responder quem chamou não tem custo. Modelos de mensagem enviados pela empresa são cobrados por envio.' },
+  { p: 'O cliente manda um áudio. O que o agente faz?',
+    o: ['Ignora', 'Pede para escrever', 'Ouve, entende e responde', 'Encaminha o áudio para o Wesley'],
+    c: 2, e: 'O agente transcreve o áudio e responde normalmente. O áudio também fica no painel e no grupo da equipe.' },
+  { p: 'Qual destas promessas você PODE fazer?',
+    o: ['"Você vai vender 30% a mais."', '"A IA nunca erra."', '"Seu cliente vai ser respondido na hora, mesmo de madrugada."', '"Integra com qualquer sistema."'],
+    c: 2, e: 'Resposta rápida 24 horas é o que a Central entrega. Resultado de vendas, IA perfeita e integrações não se prometem.' },
+  { p: 'Por que o risco de bloqueio do número é baixo?',
+    o: ['Porque usa a conexão oficial da Meta', 'Porque o WhatsApp não bloqueia ninguém', 'Porque o agente manda poucas mensagens', 'Porque usa o WhatsApp Web'],
+    c: 0, e: 'A conexão é a oficial. Bloqueio costuma acontecer com sistemas não oficiais ou com envio em massa.' },
+  { p: 'Qual destas empresas é um bom perfil para a Central?',
+    o: ['Loja que só vende no balcão e quase não recebe mensagem', 'Clínica que anuncia, recebe muitas mensagens e perde lead à noite', 'Empresa que quer disparar mensagem para lista comprada', 'Empresa sem ninguém para atender os leads quentes'],
+    c: 1, e: 'Muito volume de mensagens, anúncio rodando e lead perdido por demora: perfil ideal.' },
+  { p: 'O cliente quer integrar com o CRM que já usa. O que você faz?',
+    o: ['Diz que funciona com qualquer CRM', 'Diz que não é possível', 'Anota o sistema e passa o caso para o Wesley avaliar', 'Ignora a pergunta'],
+    c: 2, e: 'Integrações são avaliadas caso a caso pelo Wesley. Mande o nome do sistema e o que o cliente quer.' },
+];
+let acertos = 0, feitas = 0;
+function montarQuiz() {
+  acertos = 0; feitas = 0; atualizar();
+  const box = document.getElementById('quiz'); box.innerHTML = '';
+  PERGUNTAS.forEach((q, i) => {
+    const d = document.createElement('div'); d.className = 'q';
+    d.innerHTML = '<h3>' + (i + 1) + '. ' + q.p + '</h3>';
+    q.o.forEach((t, j) => {
+      const b = document.createElement('button'); b.className = 'op'; b.textContent = t;
+      b.onclick = () => {
+        if (d.classList.contains('feita')) return;
+        d.classList.add('feita'); feitas++;
+        if (j === q.c) acertos++; else b.classList.add('errada');
+        d.querySelectorAll('button.op')[q.c].classList.add('certa');
+        d.querySelectorAll('button.op').forEach(x => x.disabled = true);
+        atualizar();
+      };
+      d.appendChild(b);
+    });
+    const e = document.createElement('div'); e.className = 'exp'; e.textContent = q.e; d.appendChild(e);
+    box.appendChild(d);
+  });
+}
+function atualizar() {
+  document.getElementById('placar').textContent = acertos + ' de ' + PERGUNTAS.length + (feitas === PERGUNTAS.length ? (acertos >= 8 ? ' · pronto para vender' : ' · revise o manual') : '');
+}
+montarQuiz();
+</script>
+</body>
+</html>

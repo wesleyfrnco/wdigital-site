@@ -1,0 +1,14 @@
+{
+  "name": "Manual de Vendas · Central de Agentes",
+  "short_name": "Manual Central",
+  "start_url": "/manual-central/",
+  "scope": "/manual-central/",
+  "display": "standalone",
+  "background_color": "#F2F5F9",
+  "theme_color": "#050D1A",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/manual-central/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/manual-central/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
