@@ -52,6 +52,7 @@
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gestão de Meta Ads", "description": "Campanhas no Instagram e Facebook com gestão de criativos e detecção diária de anomalias."}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gestão de Google Ads", "description": "Campanhas de pesquisa e Performance Max com negativação automatizada de termos."}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gestão de LinkedIn Ads e TikTok Ads", "description": "Campanhas B2B no LinkedIn e aquisição em escala no TikTok, com estratégia própria para cada canal."}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Central de Agentes", "description": "Atendente de IA no WhatsApp e no Instagram que responde em segundos, qualifica leads e avisa a equipe.", "url": "https://wdigitalads.com.br/central-de-agentes/"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Automação e monitoramento", "description": "Sistemas próprios que verificam campanhas diariamente e protegem a verba de anúncios."}}
     ]
   }
@@ -407,6 +408,24 @@ section{padding:clamp(70px,10vh,110px) 0}
 .video-player:hover .play-badge span{transform:scale(1.08)}
 .video-player .play-badge svg{margin-left:4px}
 
+/* ===== CENTRAL DE AGENTES ===== */
+.central{position:relative}
+.central::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 50% at 80% 50%,rgba(34,211,238,.07),transparent 65%);pointer-events:none}
+.central-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center;position:relative}
+.central-grid .section-head{margin-bottom:0}
+.central-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin:1.4rem 0 2rem}
+.central-list li{font-size:.93rem;color:var(--text-dim);padding-left:1.2rem;position:relative}
+.central-list li::before{content:"▸";position:absolute;left:0;color:var(--cyan);font-size:.8rem}
+.central-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.central-player{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#DCE6EE;box-shadow:0 24px 60px rgba(0,0,0,.45);cursor:pointer}
+.central-player img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .3s}
+.central-player:hover img{filter:brightness(.94)}
+.central-player video{width:100%;height:100%;display:block;background:#DCE6EE}
+.central-player .dur{position:absolute;right:12px;bottom:12px;font-family:var(--font-mono);font-size:.7rem;background:rgba(5,13,26,.78);color:var(--text);padding:.22rem .5rem;border-radius:6px;pointer-events:none}
+@media (orientation:portrait){
+  .central-player{aspect-ratio:9/16;width:min(360px,100%);margin:0 auto}
+}
+
 /* ===== CONTATO ===== */
 .contact{background:var(--navy-900);border-top:1px solid var(--line)}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
@@ -544,6 +563,7 @@ a:focus-visible,button:focus-visible{
   .method-grid{grid-template-columns:1fr 1fr;gap:2rem}
   .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
   .video-showcase{grid-template-columns:1fr;gap:2rem}
+  .central-grid{grid-template-columns:1fr;gap:2.2rem}
   .depo-videos{grid-template-columns:1fr}
   .depo-prints{grid-template-columns:1fr}
   .metrics-grid{grid-template-columns:1fr 1fr}
@@ -581,6 +601,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">MENU</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#central-de-agentes">Central de Agentes</a></li>
       <li><a href="#metodo">Método</a></li>
       <li><a href="#resultados">Resultados</a></li>
       <li><a href="#depoimentos">Depoimentos</a></li>
@@ -697,6 +718,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li>Mesmo monitoramento diário das demais contas</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CENTRAL DE AGENTES ================= -->
+<section id="central-de-agentes" class="central">
+  <div class="container central-grid">
+    <div class="section-head reveal">
+      <div class="eyebrow">Central de Agentes</div>
+      <h2>Um atendente de IA que responde seus clientes no WhatsApp e no Instagram</h2>
+      <p>O anúncio traz a mensagem, a Central responde em segundos a qualquer hora, descobre quem quer comprar e passa só esses para a sua equipe.</p>
+      <ul class="central-list">
+        <li>Entende texto e áudio, com o jeito de falar da sua empresa</li>
+        <li>Avisa a equipe no celular quando o lead está pronto</li>
+        <li>A equipe assume a conversa quando quiser</li>
+        <li>Painel com conversas, leads qualificados e origem de cada anúncio</li>
+      </ul>
+      <div class="central-actions">
+        <a class="btn btn-primary" href="/central-de-agentes/">Conhecer a Central</a>
+        <a class="btn btn-ghost" href="https://wa.me/5511921893128?text=Ol%C3%A1!%20Vi%20a%20Central%20de%20Agentes%20no%20site%20e%20quero%20entender%20como%20funcionaria%20na%20minha%20empresa." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="central-player reveal" id="centralPlayer" role="button" tabindex="0" aria-label="Reproduzir o vídeo da Central de Agentes, 1 minuto e 41 segundos">
+      <picture>
+        <source media="(orientation: portrait)" srcset="central-de-agentes/capa-9x16.jpg">
+        <img src="central-de-agentes/capa-16x9.jpg" alt="Capa do vídeo da Central de Agentes: atendente de IA no WhatsApp e no Instagram" loading="lazy">
+      </picture>
+      <span class="dur">1:41</span>
     </div>
   </div>
 </section>
@@ -905,6 +954,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="https://instagram.com/w_digital_ads" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#contato">Contato</a></li>
+      <li><a href="/central-de-agentes/">Central de Agentes</a></li>
       <li><a href="/blindagem/">Blindagem Google Ads</a></li>        
       <li><a href="mailto:contato@wdigitalads.com.br">contato@wdigitalads.com.br</a></li>
 
@@ -977,6 +1027,29 @@ function loadInstitutionalVideo(){
   video.play().catch(() => {});
 }
 videoPlayer.addEventListener('click', loadInstitutionalVideo);
+// Vídeo da Central de Agentes: horizontal no computador, 9:16 no celular
+const centralPlayer = document.getElementById('centralPlayer');
+function loadCentralVideo(){
+  if (centralPlayer.querySelector('video')) return;
+  const portrait = window.matchMedia('(orientation: portrait)').matches;
+  const video = document.createElement('video');
+  video.src = portrait ? 'video/central-de-agentes-9x16.mp4' : 'video/central-de-agentes-16x9.mp4';
+  video.poster = portrait ? 'central-de-agentes/capa-9x16.jpg' : 'central-de-agentes/capa-16x9.jpg';
+  video.controls = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  centralPlayer.innerHTML = '';
+  centralPlayer.appendChild(video);
+  video.play().catch(() => {});
+  if (window.dataLayer) window.dataLayer.push({event: 'central_video_play', formato: portrait ? '9x16' : '16x9'});
+}
+centralPlayer.addEventListener('click', loadCentralVideo);
+centralPlayer.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    loadCentralVideo();
+  }
+});
 videoPlayer.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
