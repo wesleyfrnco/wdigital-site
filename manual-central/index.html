@@ -242,8 +242,9 @@
     <p>Não. Usa o número que a empresa já tem.</p>
   </div></details>
   <details><summary>Vou continuar usando o WhatsApp no celular?</summary><div class="resp">
-    <p>Depende de como o número será conectado. Em alguns casos o app do celular continua funcionando junto. Em outros, o atendimento passa a ser só pelo painel e pelo Telegram.</p>
-    <div class="alerta" style="margin-top:8px">Não prometa. Confirme o caso com o Wesley.</div>
+    <p>Sim, se o número estiver no <b>WhatsApp Business</b>. A equipe continua usando o app no celular normalmente e a IA responde junto. Quando alguém da equipe responde pelo celular, a IA para naquela conversa.</p>
+    <p>Se o número estiver no WhatsApp comum, basta passar para o WhatsApp Business antes da implantação (é gratuito e mantém as conversas).</p>
+    <div class="dica" style="margin-top:8px">No celular, algumas funções ficam limitadas: listas de transmissão viram só leitura e o WhatsApp Web precisa ser conectado de novo. Conte isso ao cliente.</div>
   </div></details>
   <details><summary>Meu número pode ser bloqueado?</summary><div class="resp">
     <p>A conexão é a oficial da Meta. Bloqueio acontece com sistemas não oficiais ou com envio em massa, e a Central não faz isso.</p>
@@ -270,6 +271,7 @@
 <!-- OBJEÇÕES -->
 <section id="objecoes">
   <h2><span class="n">5</span>Objeções</h2>
+  <div class="cartao"><h3>"Não quero perder meu WhatsApp do celular."</h3><p>Não perde. Com o WhatsApp Business, o número continua no celular da equipe e a IA trabalha junto, no mesmo número.</p></div>
   <div class="cartao"><h3>"Já tenho alguém que responde."</h3><p>Ela continua. A IA cobre a noite, o fim de semana e o volume, e entrega para ela só quem está pronto.</p></div>
   <div class="cartao"><h3>"IA é fria."</h3><p>Frio é o cliente esperar 10 horas. A IA passa para uma pessoa sempre que precisar. Mostre a demonstração.</p></div>
   <div class="cartao"><h3>"Está caro."</h3><p>Pergunte quanto vale um cliente e quantos leads chegam por mês. Um lead a mais fechado por mês já paga?</p></div>
@@ -291,7 +293,7 @@
 <section id="cuidado">
   <h2><span class="n">7</span>Cuidados</h2>
   <div class="alerta"><b>Nunca prometa:</b> aumento de vendas garantido, que a IA nunca erra, disparo em massa, integração com outro sistema ou preço e prazo diferentes deste manual.</div>
-  <div class="cartao"><b>Passe para o Wesley</b> dúvidas técnicas, integrações, pedidos de desconto, empresas grandes e a pergunta sobre o WhatsApp no celular. Mande nome da empresa, nicho, volume de mensagens e a dúvida.</div>
+  <div class="cartao"><b>Passe para o Wesley</b> dúvidas técnicas, integrações, pedidos de desconto e empresas grandes. Mande nome da empresa, nicho, volume de mensagens e a dúvida.</div>
 </section>
 
 <!-- TREINO -->
@@ -356,8 +358,8 @@ const PERGUNTAS = [
     o: ['O agente insiste em continuar', 'A conversa é encerrada', 'A equipe recebe o aviso e, quando assume, o agente para de responder naquela conversa', 'O cliente precisa ligar para a empresa'],
     c: 2, e: 'A equipe é avisada no Telegram e no painel, e o agente fica quieto enquanto a pessoa atende.' },
   { p: 'O cliente pergunta: "vou continuar usando o WhatsApp no celular?". Qual a melhor resposta?',
-    o: ['"Sim, sempre, sem nenhuma mudança."', '"Não, nunca mais."', '"Depende de como o número será conectado. Vou confirmar o seu caso com o Wesley."', '"Isso não importa."'],
-    c: 2, e: 'Depende do modo de conexão (coexistência). Nunca prometa sem confirmar.' },
+    o: ['"Não, o número passa a funcionar só pelo painel."', '"Sim, se o número estiver no WhatsApp Business. A equipe usa o celular e a IA responde junto."', '"Sim, em qualquer WhatsApp, sem nenhuma mudança."', '"Isso não importa."'],
+    c: 1, e: 'Com o WhatsApp Business o número continua no celular (coexistência). Se estiver no WhatsApp comum, o cliente passa para o Business antes. Algumas funções do celular ficam limitadas, como listas de transmissão.' },
   { p: 'Quem paga o consumo da IA?',
     o: ['A W Digital, sem custo para o cliente', 'O cliente, direto na conta dele na Anthropic', 'A Meta', 'Ninguém, é gratuito'],
     c: 1, e: 'Cada cliente usa a própria conta da Anthropic e paga o que usar, sem margem em cima.' },

@@ -107,7 +107,7 @@
   </header>
   <div class="faixa">
     <div><b>7 etapas</b>do cadastro ao teste</div>
-    <div><b>40 a 60 min</b>por cliente</div>
+    <div><b>30 a 45 min</b>por cliente</div>
     <div><b>Custos no cliente</b>IA e WhatsApp no cartão dele</div>
   </div>
 
@@ -115,8 +115,8 @@
     <div class="bloco intro1">
       <h3>Peça ao cliente antes de começar</h3>
       <ul>
-        <li>Acesso de <b>administrador</b> ao portfólio dele na Meta</li>
-        <li>O <b>número</b> do WhatsApp, com o chip à mão para o SMS</li>
+        <li>O dono do número <b>junto na hora</b>, com o login do Facebook dele (administrador do portfólio da empresa)</li>
+        <li>O <b>celular</b> com o WhatsApp Business do número, atualizado, para ler o QR code</li>
         <li>O <b>login do Instagram</b> da empresa (conta profissional)</li>
         <li>Os <b>e-mails</b> da equipe que vai atender</li>
         <li>Serviços, preços, horários, endereço e regras da empresa</li>
@@ -161,20 +161,15 @@
     <div class="etapa" style="border-top:0">
       <div class="num">3</div>
       <div>
-        <h2>WhatsApp oficial <span class="tempo">20 min</span><span class="quem">Você, no portfólio do cliente</span></h2>
-        <p>Tudo é feito no portfólio da Meta <b>do cliente</b>, para a conta e as cobranças ficarem no nome dele.</p>
+        <h2>WhatsApp oficial <span class="tempo">10 min</span><span class="quem">O cliente, com você do lado</span></h2>
+        <p>Pelo app da W Digital na Meta. Se o número está no <b>WhatsApp Business</b>, ele <b>continua no celular</b> (coexistência) e a IA responde junto.</p>
         <ol class="passos">
-          <li>Em <code>developers.facebook.com</code>, crie um app do tipo <b class="ui">Empresa</b> com o caso de uso <b class="ui">WhatsApp</b>, ligado ao portfólio do cliente.</li>
-          <li>No celular do cliente, faça o backup e use <b class="ui">Configurações &gt; Conta &gt; Apagar conta</b>.</li>
-          <li>No app, em <b class="ui">Enviar mensagem &gt; Número de telefone</b>, adicione o número (BR +55), confirme por SMS e cadastre a forma de pagamento com o fuso de <b>Fortaleza</b>.</li>
-          <li>Em <b class="ui">Configurações do negócio &gt; Usuários do sistema</b>, crie um usuário e dê <b>controle total</b> em três ativos: o <b>app</b>, a <b>conta do WhatsApp</b> e a <b>conta de mensagens</b>.</li>
-          <li>Gere o <b class="ui">token</b> com validade <b>Nunca</b> e as permissões <code>whatsapp_business_messaging</code> e <code>whatsapp_business_management</code>.</li>
-          <li>No app, copie a <b class="ui">Chave secreta do aplicativo</b> (Configurações do app &gt; Básico).</li>
-          <li>Em <b class="ui">Configuração &gt; Webhook</b>, cole <code>https://central-agentes.wdigitalads.com.br/whatsapp/webhook</code>, o token de verificação da central e assine o campo <code>messages</code>.</li>
-          <li><b class="ui">Publique</b> o app (pede política de privacidade, ícone e categoria).</li>
-          <li>Na aba <b class="ui">WhatsApp</b> da central, cadastre o ID do número, o ID da conta, o token, a chave do app e o agente.</li>
+          <li>No portfólio do cliente, deixe a <b class="ui">Localização principal do negócio</b> como <b>Brasil</b> (<code>business.facebook.com/settings/info</code>) e atualize o WhatsApp Business no celular.</li>
+          <li>Na aba <b class="ui">Canais</b> da central, escolha o agente e clique em <b class="ui">Conectar com o Facebook</b>. Se a janela não abrir, desative o bloqueador de anúncios.</li>
+          <li>O cliente entra com o Facebook dele, escolhe o portfólio e informa o número. Com WhatsApp Business, ele escolhe <b>conectar o app existente</b> e lê o <b>QR code</b> no celular.</li>
+          <li>A central liga o resto sozinha. Deixe o WhatsApp Business <b>aberto</b> uns minutos para sincronizar contatos e histórico. Número novo: anote o <b>PIN</b> mostrado no fim.</li>
         </ol>
-        <div class="alerta"><b>Atenção:</b> erro “missing permissions” ao conectar = falta atribuir a <b>conta de mensagens</b> ao usuário do sistema. O ID da conta é o <code>asset_id</code> na URL do Gerenciador do WhatsApp.</div>
+        <div class="alerta"><b>Avise o cliente:</b> no celular, listas de transmissão viram só leitura, mensagens temporárias saem e o WhatsApp Web precisa ser conectado de novo.</div>
       </div>
     </div>
 
@@ -251,9 +246,8 @@
         <li><label><input type="checkbox" data-ck="1"><span>Agente revisado no Simulador</span></label></li>
         <li><label><input type="checkbox" data-ck="2"><span>Horário de funcionamento definido</span></label></li>
         <li><label><input type="checkbox" data-ck="3"><span>Chave da IA do cliente com limite mensal</span></label></li>
-        <li><label><input type="checkbox" data-ck="4"><span>Número no WhatsApp oficial com foto e descrição</span></label></li>
-        <li><label><input type="checkbox" data-ck="5"><span>Webhook assinado e app publicado</span></label></li>
-        <li><label><input type="checkbox" data-ck="6"><span>Número conectado na central (app inscrito)</span></label></li>
+        <li><label><input type="checkbox" data-ck="12"><span>Portfólio do cliente com localização Brasil</span></label></li>
+        <li><label><input type="checkbox" data-ck="6"><span>WhatsApp conectado pelo botão (coexistência ou número novo)</span></label></li>
         <li><label><input type="checkbox" data-ck="7"><span>Instagram como testador e conectado</span></label></li>
         <li><label><input type="checkbox" data-ck="8"><span>Assinatura do webhook do Instagram ativa</span></label></li>
         <li><label><input type="checkbox" data-ck="99"><span>Pixel e token da Meta com evento de teste</span></label></li>
@@ -267,8 +261,9 @@
       <h2>Problemas comuns</h2>
       <table>
         <tr><th>O que aparece</th><th>O que fazer</th></tr>
-        <tr><td>“Object with ID ... missing permissions” ao conectar o WhatsApp</td><td>Atribua a <b>conta de mensagens</b> ao usuário do sistema e use <b>Trocar token</b> na central.</td></tr>
-        <tr><td>“Número já em uso” ao adicionar o número na Meta</td><td>Confirme que a conta foi apagada no celular e espere uns 5 minutos.</td></tr>
+        <tr><td>A janela do Facebook não abre</td><td>Desative o bloqueador de anúncios e libere pop-ups.</td></tr>
+        <tr><td>Não aparece a opção de manter o app do celular</td><td>O número precisa estar no <b>WhatsApp Business</b> atualizado, não no comum.</td></tr>
+        <tr><td>As respostas não chegam em números do Brasil</td><td>Localização principal do portfólio do cliente = <b>Brasil</b>. Espere 5 minutos.</td></tr>
         <tr><td>“Etapa 2 (token de 60 dias)” ao conectar o Instagram</td><td>O convite de testador não foi aceito. Aceite pelo navegador em <code>instagram.com/accounts/manage_access</code>.</td></tr>
         <tr><td>A mensagem chega no painel, mas o agente não responde</td><td>Veja o aviso na conversa. Costuma ser falta de créditos na chave da IA, agente fora do horário ou conversa assumida pela equipe.</td></tr>
         <tr><td>“não entregue” em vermelho no painel</td><td>O motivo da Meta aparece logo abaixo. Fora das 24 horas, só a equipe pode retomar a conversa.</td></tr>
