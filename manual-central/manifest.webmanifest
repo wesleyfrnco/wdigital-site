@@ -1,6 +1,6 @@
 {
-  "name": "Manual de Vendas · Origem",
-  "short_name": "Manual Origem",
+  "name": "Manual de Vendas · Central de Agentes",
+  "short_name": "Manual Central",
   "start_url": "/manual-central/",
   "scope": "/manual-central/",
   "display": "standalone",
