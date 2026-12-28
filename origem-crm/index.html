@@ -260,7 +260,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0}
 .fc h3{font-size:1.08rem;margin-bottom:.4rem}
 .fc p{font-size:.9rem;color:var(--text-dim)}
 /* planos */
-.planos{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:900px;margin:0 auto}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;max-width:1180px;margin:0 auto}
 .plano{background:var(--navy-900);border:1px solid var(--line);border-radius:18px;padding:2rem 1.8rem;display:flex;flex-direction:column}
 .plano.dest{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 24px 60px rgba(34,211,238,.12);position:relative}
 .plano .selo{position:absolute;top:-13px;left:1.8rem;background:var(--cyan);color:var(--navy-950);font-family:var(--font-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px}
@@ -373,10 +373,25 @@ footer{border-top:1px solid var(--line);padding:2rem 0}
   <div class="container">
     <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
       <div class="eyebrow" style="justify-content:center">Planos</div>
-      <h2>Comece pelo atendimento ou leve tudo</h2>
-      <p>Dá para começar com a Central de Agentes e passar para o Origem completo quando quiser, sem trocar de sistema nem perder conversas.</p>
+      <h2>Comece pelo que você precisa ou leve tudo</h2>
+      <p>Dá para começar pelo Rastreio ou pela Central de Agentes e passar para o Origem completo quando quiser, sem trocar de sistema nem perder conversas.</p>
     </div>
     <div class="planos">
+      <div class="plano reveal">
+        <h3>Origem Rastreio</h3>
+        <p class="desc">Para saber qual anúncio trouxe cada conversa e cada venda, com a sua equipe atendendo.</p>
+        <div class="preco">R$ 197<small>/mês</small></div>
+        <div class="impl">Sem taxa de implantação</div>
+        <ul>
+          <li>Origem de cada conversa: campanha, anúncio, Google, site, bio ou QR code</li>
+          <li>Gasto, conversas, vendas, receita e ROAS por campanha</li>
+          <li>Venda marcada sozinha com a frase combinada ("Pedido confirmado R$ 350")</li>
+          <li>IA confere as conversas e sugere vendas que ficaram sem marcar</li>
+          <li>Venda enviada de volta para a Meta e o Google, para as campanhas otimizarem</li>
+          <li>Equipe responde pelo celular ou pelo painel</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/5511962646772?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Origem%20e%20tenho%20interesse%20no%20Origem%20Rastreio%20e%20quero%20entender%20como%20funcionaria%20na%20minha%20empresa." target="_blank" rel="noopener" style="justify-content:center">Quero o Rastreio</a>
+      </div>
       <div class="plano reveal">
         <h3>Central de Agentes</h3>
         <p class="desc">Só o atendimento com IA, para quem quer parar de perder lead por demora.</p>
@@ -398,7 +413,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0}
         <div class="preco">R$ 597<small>/mês</small></div>
         <div class="impl">Implantação: R$ 997 (uma vez)</div>
         <ul>
-          <li>Tudo da Central de Agentes</li>
+          <li>Tudo da Central de Agentes e do Rastreio</li>
           <li>Funil de vendas que se atualiza sozinho</li>
           <li>Agenda integrada ao Google Agenda</li>
           <li>Follow-up automático e tarefas da equipe</li>
